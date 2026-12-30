@@ -1,8 +1,18 @@
 # Research record
 
+## 30 December 2026 · survivor sets and common shifts
+
+**Result.** [The revised fourth note](local.pdf) replaces the denominator $1+a$ in the leading correction by $a$ for every fixed $a>1$. At $a=(2-c)/(1-c)$ it excludes the proposed method whenever the additional factor is $(\log\log H)^\beta$ with $\beta<0$. The endpoint $\beta=0$ at this particular $a$ remains undecided. The result also applies to groups of windows with at most $O(K/\log\log H)$ positions left after primes through $\log H$, even at widely separated distances.
+
+**Method.** Specifying a prime witness for every low-prime removal costs too much. Retain the survivor set instead, bound its factorial moments conditionally on modular tests and approximate its law by inclusion-exclusion over positions. A positive reserve absorbs a signed correction to all the tested divisibility moments. Weight real integers by the inverse probability of the high-prime requirements. Bounding the sum of errors over survivor sets avoids dividing by very rare probabilities.
+
+**Checks.** An internal AI reviewer working from the source confirmed the theorem and corollary under their stated hypotheses. We added explicit error exponents. The independent program checks 13 corrected moments and 497 exact class probabilities over a period of 255,255, including a failure outside the tested level. The other program checks 144 moment identities and late deletion of collisions in 23 distinct low-prime survivor sets. Neither finite experiment proves the asymptotic estimates.
+
+**Remaining issue.** Realizing the high-prime requirements in a short interval constrains the length of the windows in this argument. The one shift common to the entire problem remains outside the proof.
+
 ## 30 December 2026 · short shifts and overlapping windows
 
-**Result.** [The fourth note](local.pdf) proves a lower bound for the cost of a family of candidate upper bounds. It even excludes the endpoint $a=1/(1-\exp(-\gamma))$ with windows of length $(\log H)^a(\log\log H)^\beta$ for any fixed $\beta<1$. The hypotheses (2)–(4) are essential to the scope.
+**Result.** [The fourth note in v4](https://github.com/llopez-s/erdos-1210-shifted-coprime/blob/v4/local.pdf) proves a lower bound for the cost of a family of candidate upper bounds. It even excludes the endpoint $a=1/(1-\exp(-\gamma))$ with windows of length $(\log H)^a(\log\log H)^\beta$ for any fixed $\beta<1$. The hypotheses (2)–(4) are essential to the scope.
 
 **Failed approach.** A separate parity example at every position creates conflicting requests for one residue modulo a prime. Prescribing every prime by the Chinese remainder theorem can also produce a modulus much larger than the interval of permitted shifts.
 

@@ -62,7 +62,9 @@ En el problema original todas las distancias se restan del mismo $n$. Una posibi
 
 Imaginemos que en cada grupo se permite desplazar un poco el entero de referencia, conservando sus residuos más pequeños. En ese caso podemos construir muestras que pasan las pruebas modulares de la criba y producen muchas elecciones coprimas. Al reunir todos los grupos, descartar los conflictos cuesta una cantidad acotada. Las pruebas locales tienen que cubrir esas muestras aunque los desplazamientos de dos grupos sean incompatibles entre sí.
 
-Para ventanas de longitud a lo sumo $(\log H)^a$ a distancia de orden $H$, la cota obtenida así supera $\log\log n$ en una cantidad que crece sin límite si $0<a\le 1/(1-e^{-\gamma})$, bajo las hipótesis del teorema 1. La conclusión se refiere al coste de esas pruebas locales. Para refutar a Erdős habría que conseguir las elecciones con un único entero $n$.
+La versión revisada registra solo qué posiciones sobreviven a los primeros primos. Así puede tratar ventanas mayores y exigir que varias ventanas usen el mismo desplazamiento. Para ventanas de longitud a lo sumo $(\log H)^a$ a distancia de orden $H$, la cota obtenida supera $\log\log n$ en una cantidad que crece sin límite si $0<a<(2-e^{-\gamma})/(1-e^{-\gamma})=3{,}280\ldots$, bajo las hipótesis del teorema 1. Para exponentes hasta uno basta aplicar el teorema con un exponente ligeramente mayor que uno.
+
+La conclusión se refiere al coste de esas pruebas locales. Para refutar a Erdős habría que conseguir las elecciones con un único entero $n$.
 
 ## Cómo contrastarlo
 

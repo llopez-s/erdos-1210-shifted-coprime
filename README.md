@@ -8,7 +8,7 @@
 
 [Finite certificates through one billion](finite/finite.pdf) · [Code and exact values](finite/README.md)
 
-[A lower bound for local sieve certificates](local.pdf) · [Source](local.tex)
+[Surviving positions and local sieve certificates](local.pdf) · [Source](local.tex)
 
 [Explicación en español](Explicacion.md) · [Research record](RESEARCH.md)
 
@@ -48,14 +48,14 @@ The sweep uses an upper bound at every integer, followed by exact optimization w
 
 ## Can testing nearby distances together prove the uniform bound?
 
-The [fourth note](local.pdf) studies a particular way to exploit pairwise coprimality. On each dyadic block of distances $H<d\le 2H$, allow overlapping windows of length at most $(\log H)^a$ and charge for prime factors across windows. Use a polynomial of congruence tests at level $H/(\log H)^B$ to bound the joint optimum in each window. Under the coefficient, sign and budget hypotheses of Theorem 1, any such certificate costs at least
+The [fourth note](local.pdf) studies overlapping windows of length at most $(\log H)^a$ at distances $H<d\le 2H$, for fixed $a>1$. Use congruence tests at level $H/(\log H)^B$ to bound the joint optimum on each window, together with a common budget for the cost of coprimality. Under the coefficient, sign and budget hypotheses of Theorem 1, any such certificate costs at least
 
-$
-\left(c+\frac{2-c}{1+a}\right)\log\log n+\frac{2-c}{1+a}\log\log\log n-O(1),
+$$
+\left(c+\frac{2-c}{a}\right)\log\log n-O(1),
 \qquad c=\exp(-\gamma).
-$
+$$
 
-Even at $a=1/(1-c)$ the extra term diverges. The theorem includes a refinement for additional powers of $\log\log H$. It requires a budget valid for different short shifts in different windows. A proof using consistency of the one actual shift across the whole problem could evade this obstruction. The estimate gives no counterexample to Erdős.
+This rules out the method for every exponent below $(2-c)/(1-c)=3.280\ldots$. Theorem 1 treats additional powers of $\log\log H$. Corollary 8 permits groups of windows at a common shift. Different groups must still be allowed to use different short shifts. A proof using consistency of the one actual shift across the whole problem could evade this obstruction. The estimate gives no counterexample to Erdős.
 
 ## Reproduce the checks
 
@@ -69,6 +69,8 @@ python -I -S proposals.py
 python -I -S finite_checks.py
 python -I -S local_checks.py
 python -I -S -X utf8 local_independent.py
+python -I -S survivor_checks.py
+python -I -S survivor_independent.py
 ```
 
 * [models.py](models.py) tests Rosser weights and centred martingale differences using exact arithmetic. Reversing the parity of the cut gives failures, as intended.
@@ -76,7 +78,8 @@ python -I -S -X utf8 local_independent.py
 * [gap_checks.py](gap_checks.py) independently checks the finite first-hit and optimisation arguments, the local geometry and the two types of cross-block incidences in the companion note. Small examples have zero simultaneous positive gap. An explicitly labelled artificial offset is a test of the minimum operation only.
 * [proposals.py](proposals.py) runs a small implementation of the random construction, reconstructs actual integers by the Chinese remainder theorem and checks their first hits. Odd seeds deliberately provoke frequent collisions. These finite rates are for testing and give no asymptotic evidence about the size of the gaps.
 * [finite_checks.py](finite_checks.py) retains the small-model checks from [version 1](https://github.com/llopez-s/erdos-1210-shifted-coprime/tree/v1), including direct optimisation. The optional `python -I -S certificate.py` reproduces only the numerical lemma used in that earlier version. Version 2 supersedes the earlier exponent $19/20$ and needs no numerical certificate.
-* [local_checks.py](local_checks.py) and [local_independent.py](local_independent.py) test modular probabilities, truncation signs and coprimality costs in the fourth note. The second program is a separate implementation by the reviewer.
+* [local_checks.py](local_checks.py) and [local_independent.py](local_independent.py) test modular probabilities, truncation signs and coprimality costs for the [earlier fourth note](https://github.com/llopez-s/erdos-1210-shifted-coprime/tree/v4). The extra coins in that version are unnecessary here.
+* [survivor_checks.py](survivor_checks.py) and [survivor_independent.py](survivor_independent.py) check the revised construction, including exact moment repair, conditioning, weighted progressions and shared shifts. In both pairs the second program is an independent implementation by an AI reviewer.
 
 Build each PDF with `tectonic -X compile paper.tex` (substitute `gaps.tex`, `local.tex` or, inside `finite`, `finite.tex`) or with a current LaTeX distribution. Tectonic can fetch packages on the first run.
 
