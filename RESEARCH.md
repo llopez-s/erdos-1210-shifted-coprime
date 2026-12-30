@@ -1,5 +1,15 @@
 # Research record
 
+## 30 December 2026 · computation through one billion
+
+**Result.** [The finite proof](finite/finite.pdf) gives the complete list with excess at least 9/10 for $7\le n\le10^9$. It includes all 53 fractions. The record at 204 was known in smaller ranges. See [the reproduction notes](finite/README.md) for prior work, code and exact scope.
+
+**Method.** Integer chords and second differences evaluate an upper bound at all shifts. A bound on the sum of logarithms of window lengths gives a near-linear cost for this sweep. The later exact packing stage has a separate cost. A direct branching attempt used too much memory. Charging for prime factors and redistributing those charges along a proposed disjoint family sufficed for every remaining case. The first price vector left 2154, 2934, 3954 and 6390 unresolved. Exact disjoint witnesses and covering prices decided all four. Only 2934 falls below 9/10 among those four.
+
+**Checks.** An independent AI referee reconstructed all rows through one million using another sieve and prime counts and first moments on short intervals. A different grouping of conflicting choices left 54 candidates. Trial division and an exchange argument confirmed all 53 fractions and rejected 2934. A separate direct computation matched the four large numerators in the paper. These point checks have a narrower scope than the full run. The referee identified the missing range in a Möbius inversion and requested clarification of the asymptotic implementation choices. Both were added and rechecked. The analytic manuscripts remain unchanged from version 2.
+
+**Next question.** Can a uniform proof be obtained by bounding the optimum jointly on short windows, with one common budget controlling prime use? The requirement of a single underlying shift across all windows may be essential.
+
 ## 30 December 2026 · second manuscript and companion note
 
 **Status.** The [main paper](paper.pdf) improves the exceptional-set estimate at the prime benchmark from $O(X^{19/20})$ to $X^{3/4+o(1)}$. It also treats shifted thresholds and gives a more precise comparison between norms and finite extrema. The [companion note](gaps.pdf) separates all three successive comparisons $L\le M\le T\le U+O(1)$ on a common progression. The question for every integer remains open.

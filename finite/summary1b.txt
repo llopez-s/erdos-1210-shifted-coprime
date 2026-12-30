@@ -1,0 +1,13 @@
+certifier N 1000000000 scale 576460752303423488 pieces 8 chunk 65536
+primes 50847534 flags 191
+decade 0 peak_n 8 numerator 576460752303423491 approx 1
+decade 1 peak_n 62 numerator 604125736642174810 approx 1.04799
+decade 2 peak_n 200 numerator 606004462553626764 approx 1.05125
+decade 3 peak_n 1322 numerator 578139177500530879 approx 1.00291
+decade 4 peak_n 14900 numerator 556362273979253185 approx 0.965135
+decade 5 peak_n 102260 numerator 534112446997722547 approx 0.926537
+decade 6 peak_n 1045580 numerator 505632952267996438 approx 0.877133
+decade 7 peak_n 10550810 numerator 486211578806151660 approx 0.843443
+decade 8 peak_n 122206970 numerator 470028843562866776 approx 0.81537
+decade 9 peak_n 1000000000 numerator 318813239268209764 approx 0.553053
+elapsed 393.608 seconds

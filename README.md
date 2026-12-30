@@ -1,10 +1,12 @@
-# Exceptional sets and three simultaneous gaps in Erdős problem 1210
+# Shifted reciprocal sums and Erdős problem 1210
 
 **Partial results for external review.** The uniform question remains open. These AI-generated manuscripts have had internal adversarial checks. No human peer review or formal verification is claimed.
 
 [Exceptional sets and growing moments](paper.pdf) · [Source](paper.tex)
 
 [Three simultaneous gaps](gaps.pdf) · [Source](gaps.tex)
+
+[Finite certificates through one billion](finite/finite.pdf) · [Code and exact values](finite/README.md)
 
 [Explicación en español](Explicacion.md) · [Research record](RESEARCH.md)
 
@@ -35,6 +37,12 @@ The argument estimates a centred divisor sum by induction on its degree in a pro
 Write $d=n-a$. In [Li's paper](https://arxiv.org/abs/2606.17955v2), $L$ keeps distances for which the least prime factor of $n-d$ exceeds $d$. The upper sum $U$ tests against $d/(2\log d)$ for $d\ge16$. Another bound $T$ keeps just the first distance for each least prime factor and counts $a=1$ separately with its exact weight. Then $L\le M\le T\le U+O(1)$.
 
 The [companion note](gaps.pdf) constructs arithmetic progressions on which **all three differences** $M-L$, $T-M$ and $U-T$ grow without bound together. For all large $X$ each is at least $c\log\log\log X$ on a common set of at least $X\exp(-C\sqrt{\log X})$ integers in $(X,2X]$. The construction uses random residue choices and a sieve for up to five lines in two variables. It also gives information on the gaps in growing moments when combined with the main paper.
+
+## Which small integers come closest to an excess of one?
+
+The [computational paper](finite/finite.pdf) concerns a different type of statement. Put $D(n)=M(n)-\sum_{p<n}1/p$. Through $10^9$, the sharp additive constant is 1, with equality only at 2, 3, 4 and 6. For $7\le n\le10^9$ there are **53 integers** with $D(n)\ge9/10$. The last is 7644. The largest value in this range is $D(204)=0.9695389357\ldots$, followed by $D(10)=61/63$. Both are unique. [Exact rational values](finite/ranked.txt) and [full reproduction instructions](finite/README.md) are supplied.
+
+The sweep uses an upper bound at every integer, followed by exact optimization where needed. It cannot settle the behavior beyond the computed range.
 
 ## Reproduce the checks
 

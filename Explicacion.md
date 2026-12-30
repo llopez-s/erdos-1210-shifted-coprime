@@ -50,8 +50,14 @@ Para entender el paso central, consideremos dos distancias $d$ y $d+2q$ y hagamo
 
 La dificultad es repetir la operación sin que una elección destruya las anteriores. La nota estima cuántas parejas siguen disponibles tras excluir las interferencias. Después reparte las parejas válidas entre los dos usos y reserva los primeros primos para la diferencia $M-L$. Esta construcción separa las cotas auxiliares. No da contraejemplos a la desigualdad original.
 
+## Qué ocurre hasta mil millones
+
+La [nota de cálculo](finite/finite.pdf) determina la parte alta del exceso sobre la suma de los recíprocos de los primos. Entre 2 y mil millones el exceso vale 1 exactamente en 2, 3, 4 y 6. A partir de 7, dentro de ese intervalo, el máximo se alcanza solo en 204 y vale aproximadamente 0,969539. El segundo puesto corresponde a 10, con $61/63$.
+
+Hay [53 valores](finite/ranked.txt) de $n$ entre 7 y mil millones con exceso mayor o igual que 0,9. El último es 7.644. Para comprobar que la lista está completa se necesita el [barrido entero](finite/README.md). En cada paso basta recordar el último número de cada grupo con el mismo menor divisor primo. Se obtiene así una cota superior. Cuando esa cota permite un exceso grande, el programa comprueba qué conjuntos se pueden usar a la vez. Acepta cada valor exacto al coincidir una selección de enteros coprimos con una cota superior racional.
+
 ## Cómo contrastarlo
 
-El [repositorio](README.md) contiene los dos textos completos y los programas de comprobación. Estos trabajan con casos finitos, incluidas variantes deliberadamente incorrectas. Las estimaciones cuando $X$ tiende a infinito dependen de la demostración matemática.
+El [repositorio](README.md) contiene los textos completos y los programas de comprobación. Estos trabajan con casos finitos, incluidas variantes deliberadamente incorrectas. Las estimaciones cuando $X$ tiende a infinito dependen de la demostración matemática.
 
 Investigación dirigida por Lidia López Sanz. OpenAI Codex (GPT-6) desarrolló las matemáticas, los textos y el código. Otros agentes de IA realizaron revisiones adversariales internas. Quedan pendientes la revisión externa y la comprobación humana.
