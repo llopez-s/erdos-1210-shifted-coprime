@@ -1,8 +1,12 @@
-# A power saving for the exceptional set in Erdős problem 1210
+# Exceptional sets and three simultaneous gaps in Erdős problem 1210
 
-[Read the paper](paper.pdf) · [LaTeX source](paper.tex) · [Explicación en español](Explicacion.md) · [Research notes](RESEARCH.md)
+**Partial results for external review.** The uniform question remains open. These AI-generated manuscripts have had internal adversarial checks. No human peer review or formal verification is claimed.
 
-**Partial result. The uniform question remains open.** This is an AI-generated research draft for independent scrutiny. It has no external peer review or formal proof certificate.
+[Exceptional sets and growing moments](paper.pdf) · [Source](paper.tex)
+
+[Three simultaneous gaps](gaps.pdf) · [Source](gaps.tex)
+
+[Explicación en español](Explicacion.md) · [Research record](RESEARCH.md)
 
 For an integer $n\ge 2$, let $M(n)$ be the largest value of
 
@@ -12,41 +16,52 @@ $$
 
 over pairwise coprime subsets of the positive integers below $n$. [Erdős asked on p. 112](https://users.renyi.hu/~p_erdos/1980-03.pdf#page=24) whether $M(n)\le\sum_{p<n}1/p+C$ holds for **every** $n$ with one absolute constant $C$.
 
-## Main estimate
+## How many exceptions can there be?
 
-Theorem 1 of the paper gives
+For every fixed real $C$, Theorem 1 of the [main paper](paper.pdf) gives
 
 $$
-\#\{3\le n\le X\ :\ M(n)>0.999\log\log n\}\ll X^{19/20}.
+\#\{3\le n\le X\ :\ M(n)>\log\log n+C\}\le X^{3/4+o(1)}.
 $$
 
-In particular the requested upper bound holds with $C=0$ outside a set of size $O(X^{19/20})$. All logarithms are natural. This is an asymptotic upper bound with an implicit constant. It gives no practical numerical cutoff and could still allow infinitely many integers with unbounded excess.
+In particular, at most $X^{3/4+o(1)}$ integers up to $X$ violate the comparison with the prime harmonic sum **even with zero additive allowance**. The exponent in the paper has an explicit error of order $\log\log\log X/\log\log X$ with an implicit constant. This asymptotic estimate could still allow infinitely many integers with unbounded excess.
 
-Theorem 2 gives a power saving for either tail at every fixed positive relative tolerance around $e^{-\gamma}\log\log n$. Theorem 3 describes the norms of growing centred moments to within an absolute additive error via a finite maximum over residue choices. In particular, the positive-part norm has order $\log\log k$ as the order $k$ grows within the stated range.
+Theorem 2 gives a family of upper and lower deviation estimates. For example, the threshold $\tfrac23\log\log n$ gives at most $X^{5/6+o(1)}$ upper exceptions. Any fixed positive relative deviation from the normal order $e^{-\gamma}\log\log n$ has a power saving. Theorem 3 describes growing centred moment norms up to bounded error by a maximum over finitely many residues.
 
-The key step applies the large sieve to a *power of a centred divisor sum*. Its independent-residue moment can be estimated by conditioning on the small primes and cutting off rare events. Only the original polynomial is transferred to the interval of integers.
+The argument estimates a centred divisor sum by induction on its degree in a product of residue spaces. Applying the large sieve to a power of this polynomial transfers an even moment to an interval of integers. Linear sieve weights give the stated exception exponents.
+
+## What is lost in the comparison sums?
+
+Write $d=n-a$. In [Li's paper](https://arxiv.org/abs/2606.17955v2), $L$ keeps distances for which the least prime factor of $n-d$ exceeds $d$. The upper sum $U$ tests against $d/(2\log d)$ for $d\ge16$. Another bound $T$ keeps just the first distance for each least prime factor and counts $a=1$ separately with its exact weight. Then $L\le M\le T\le U+O(1)$.
+
+The [companion note](gaps.pdf) constructs arithmetic progressions on which **all three differences** $M-L$, $T-M$ and $U-T$ grow without bound together. For all large $X$ each is at least $c\log\log\log X$ on a common set of at least $X\exp(-C\sqrt{\log X})$ integers in $(X,2X]$. The construction uses random residue choices and a sieve for up to five lines in two variables. It also gives information on the gaps in growing moments when combined with the main paper.
 
 ## Reproduce the checks
 
-Python 3.10 or later with its standard library suffices. From this directory run
+Both proofs are analytic. The scripts use Python 3.10+ and the standard library, with assertions enabled. Run them from this directory.
 
 ```console
-python -I -S certificate.py
-python -I -S finite_checks.py
+python -I -S models.py
 python -I -S independent_check.py
+python -I -S gap_checks.py
+python -I -S proposals.py
+python -I -S finite_checks.py
 ```
 
-* [certificate.py](certificate.py) supplies the finite calculation in the proof of Lemma 7. It evaluates a lower sum for the Selberg normalisation by a recurrence and by packed integer multiplication. Both methods must agree and the final exact rational comparison must give a value strictly above $501/500$. The table and the recurrence are in the paper. Neither floating-point quadrature nor a prime database is needed.
-* [finite_checks.py](finite_checks.py) is supplementary. It compares two optimisation methods for $2\le n\le23$, checks all 2,310 residue systems through distance 11, and tests the Selberg identity and the centred moment transfer on small models with exact arithmetic. It also checks the rational inequalities used in the choice of parameters. The small-model tests cannot establish the asymptotic bounds.
+* [models.py](models.py) tests Rosser weights and centred martingale differences using exact arithmetic. Reversing the parity of the cut gives failures, as intended.
+* [independent_check.py](independent_check.py) checks the source fingerprint, rational inequalities, sieve truncation, moment transfer, covariance and finite optimisation. It includes a counterexample to dropping the frequency restriction from a general transfer claim.
+* [gap_checks.py](gap_checks.py) independently checks the finite first-hit and optimisation arguments, the local geometry and the two types of cross-block incidences in the companion note. Small examples have zero simultaneous positive gap. An explicitly labelled artificial offset is a test of the minimum operation only.
+* [proposals.py](proposals.py) runs a small implementation of the random construction, reconstructs actual integers by the Chinese remainder theorem and checks their first hits. Odd seeds deliberately provoke frequent collisions. These finite rates are for testing and give no asymptotic evidence about the size of the gaps.
+* [finite_checks.py](finite_checks.py) retains the small-model checks from [version 1](https://github.com/llopez-s/erdos-1210-shifted-coprime/tree/v1), including direct optimisation. The optional `python -I -S certificate.py` reproduces only the numerical lemma used in that earlier version. Version 2 supersedes the earlier exponent $19/20$ and needs no numerical certificate.
 
-* [independent_check.py](independent_check.py) is the AI referee's computational check written independently of the original certificate. It includes an analytic enclosure by rational bounds, an exhaustive discrete sum and finite tests for the probabilistic steps. The file paths and digests have been adjusted to this release.
-
-All three programs raise an exception if a check fails. The PDF can be rebuilt with `tectonic -X compile paper.tex` or a current LaTeX distribution with the packages listed in the source. Tectonic can fetch packages on the first run.
+Build the PDFs with `tectonic -X compile paper.tex` and `tectonic -X compile gaps.tex` or with a current LaTeX distribution. Tectonic can fetch packages on the first run.
 
 ## Context and credit
+
+[The tracker’s July report](https://www.erdosproblemaday.com/report/1210) treats exact finite optimisation. Our small optimisation tests check structural identities. They are separate from that computation.
 
 [Eric Li](https://arxiv.org/abs/2606.17955v2) obtained the normal order and an exceptional-set estimate. [DotCSV 5Y8EJ9](https://erdosproblemaday.com/submission/5y8ej9) posted stronger variance, moment and exception estimates. See also [DotCSV H9KZG4](https://erdosproblemaday.com/submission/h9kzg4) for a limiting-law argument. Equation (14) of the first note also supplies a route to the lower direction of the moment comparison for $M$. We make no priority claim for variance or the limiting law. The arguments here do not assume those submissions are correct.
 
 [Problem page](https://erdosproblemaday.com/problem/1210) · [Community database](https://github.com/teorth/erdosproblems/blob/main/data/problems.yaml) · [Formal statement](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1210.lean)
 
-Research directed by Lidia López Sanz. Mathematics, manuscript and code generated by OpenAI Codex (GPT-6). Internal adversarial checks were performed by AI agents. Human verification is welcome.
+Research directed by Lidia López Sanz. Mathematics, manuscripts and code generated by OpenAI Codex (GPT-6). Internal adversarial checks were performed by AI agents. Human verification is welcome.

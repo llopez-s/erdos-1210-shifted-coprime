@@ -10,26 +10,48 @@ Por ejemplo, para $n=10$ se pueden elegir $9,8,7,5,1$. Las distancias son $1,2,3
 
 [Erdős preguntó](https://users.renyi.hu/~p_erdos/1980-03.pdf#page=24) si basta sumar **una misma constante** a $\sum_{p<n}1/p$ para que el resultado sea al menos $M(n)$ para todo $n$. La letra $p$ siempre designa un primo.
 
-## Qué se obtiene
+## Cuántos enteros podrían superar la referencia
 
-El primer teorema acota la cantidad de enteros $3\le n\le X$ para los que $M(n)>0{,}999\log\log n$. Para $X$ suficientemente grande esa cantidad es, como máximo, una constante absoluta por $X^{19/20}$. La suma de los recíprocos de los primos hasta $n$ es $\log\log n+O(1)$. Por tanto, salvo a lo sumo $O(X^{19/20})$ enteros, se cumple la comparación de Erdős con constante cero.
+Para toda constante real fija $C$, la nueva cota es
 
-Puede haber infinitas excepciones dentro de esa cota. Tampoco sabemos si la diferencia entre las dos sumas se mantiene acotada en ellas. La estimación es asintótica y no se da un umbral efectivo para usarla en cálculos pequeños.
+$$
+\#\{3\le n\le X\ :\ M(n)>\log\log n+C\}\le X^{3/4+o(1)}.
+$$
 
-El segundo teorema muestra que toda desviación relativa fija respecto del orden normal $e^{-\gamma}\log\log n$ tiene un número de excepciones $O_\eta(X^{1-\delta(\eta)})$, con $\delta(\eta)>0$. El tercero conecta los momentos de orden creciente en intervalos largos con un máximo finito sobre sistemas de residuos.
+La suma de los recíprocos de los primos menores que $n$ difiere de $\log\log n$ en una cantidad acotada. Así, incluso si pedimos que $M(n)$ no supere esa suma **sin margen adicional**, hasta $X$ puede haber a lo sumo $X^{3/4+o(1)}$ excepciones.
 
-## Cómo funciona la prueba
+El exponente significa que, para cada $\varepsilon>0$, la cantidad de excepciones queda por debajo de $X^{3/4+\varepsilon}$ a partir de cierto umbral. La prueba no da un umbral numérico práctico. Incluso una sucesión infinita muy dispersa podría cumplir esta estimación y contener excesos sin cota. Ahí sigue abierta la pregunta de Erdős.
 
-1. **Agrupar por distancias.** Para $d=n-a$ en un bloque $H\le d<2H$, cada primo $p\le H/\log^2H$ divide a lo sumo uno de los elegidos. El peso total de esos elegidos es pequeño. Los demás evitan la clase $n$ módulo cada uno de esos primos.
-2. **Contar con un cuadrado.** Una suma de divisores con pesos de Selberg vale uno en los supervivientes. Su cuadrado es no negativo también en los demás puntos. El margen para bajar de uno en el coeficiente principal procede de admitir divisores largos, con una restricción sobre sus factores primos pequeños.
-3. **Separar dos modelos.** Si se elige una clase al azar para cada primo y se fijan las de los primos pequeños, se controla la fluctuación de la suma restante. En esta estimación se apartan casos raros en los que demasiados primos grandes coinciden sobre una sola distancia.
-4. **Volver a los enteros.** Las clases de un mismo entero en el intervalo $X<n\le2X$ no son independientes. Se eleva a la potencia $m/2$ el polinomio centrado original, con todos sus términos. La separación entre frecuencias racionales permite comparar su media cuadrática con la del modelo independiente. El recorte del paso anterior queda fuera de esta transferencia.
-5. **Sumar los errores.** Elegir un orden par $m$ distinto en cada escala hace que la probabilidad mala en los bloques centrales sea menor que $X^{-1/20}$ por un factor que aún permite sumarlos. Los bloques pequeños y grandes se acotan de manera determinista.
+## De los residuos independientes a los enteros
 
-## Qué calculan los programas
+Fijemos un primo $p$. Si dos distancias $d$ y $d'$ coinciden con $n$ módulo $p$, entonces $n-d$ y $n-d'$ comparten ese primo y no podemos elegir ambos. Cada primo impone una restricción de este tipo.
 
-[certificate.py](certificate.py) evalúa con enteros la suma inferior del lema 7. El cálculo usa dos algoritmos y comprueba la desigualdad estricta con $501/500$. [finite_checks.py](finite_checks.py) permite buscar errores en modelos pequeños. Las instrucciones de ejecución están en el [README](README.md).
+Dividimos las distancias en intervalos $H\le d<2H$. Para estimar cuántas sobreviven usamos una suma de criba que combina indicadores de congruencias. Primero elegimos un residuo al azar de forma independiente para cada primo. Restamos la media y calculamos cotas para momentos de orden par de la suma restante.
 
-El límite de la transferencia es concreto. Para el primer teorema necesitamos $H^{(499/200)m}\le X$. La estimación de la probabilidad excepcional que obtenemos con esos momentos queda muy por encima de $1/X$. Por eso el argumento no descarta que un entero del intervalo se comporte de forma excepcional.
+La idea que mejora la primera versión consiste en revelar un primo cada vez. Al fijar su residuo queda una progresión más corta, y en los términos afectados hay un factor primo menos que considerar. Si el primo es tan grande que la progresión solo puede contener un punto, se usa la pequeña probabilidad de que contenga alguno.
 
-Investigación dirigida por Lidia López Sanz. Matemáticas, texto y código generados con OpenAI Codex (GPT-6). La comprobación adversarial interna se hizo con IA. Se solicita revisión externa.
+Para regresar a los enteros se aplica la criba grande a una potencia de esa suma centrada. Las frecuencias racionales distintas deben estar suficientemente separadas. Al nivel de la comparación con los primos, la estimación que usamos pide aproximadamente $H^{2m}\le X$ para controlar un momento de orden $m$. Esto limita la precisión posible.
+
+## Por qué ninguna de las tres aproximaciones recupera el máximo con error acotado
+
+[Eric Li](https://arxiv.org/abs/2606.17955v2) utilizó tres sumas que aquí llamamos $L,T,U$. En $T$ hemos contado el entero 1 con su peso exacto. Se cumple
+
+$$
+L(n)\le M(n)\le T(n)\le U(n)+O(1).
+$$
+
+- $L$ conserva una distancia $d$ si el menor factor primo de $n-d$ es mayor que $d$. Una distancia así se puede añadir a cualquier selección válida de distancias menores.
+- $T$ toma la primera distancia que aparece con cada factor primo mínimo. Dos enteros con el mismo factor mínimo son incompatibles. Tener factores mínimos distintos tampoco garantiza que sean coprimos.
+- $U$ usa un requisito más débil que $L$ a partir de $d=16$. Basta que el factor mínimo sea mayor que $d/(2\log d)$.
+
+En la [segunda nota](gaps.pdf) construimos progresiones aritméticas en las que las tres diferencias $M-L$, $T-M$ y $U-T$ son grandes **a la vez**. Para todo $X$ suficientemente grande, cada diferencia supera $c\log\log\log X$ en un conjunto común de al menos $X\exp(-C\sqrt{\log X})$ enteros entre $X$ y $2X$, con constantes positivas absolutas $c,C$.
+
+Para entender el paso central, consideremos dos distancias $d$ y $d+2q$ y hagamos que $q$ sea un primo que divide a los dos enteros correspondientes. Si es el menor factor de ambos, la segunda distancia se pierde al pasar de $U$ a $T$. Si el primero tiene un factor menor $p$, las dos distancias pueden ser las primeras apariciones de $p$ y $q$. En ese caso $T$ permite las dos, pero $M$ debe renunciar al menos a una. También hay que descontar lo que se recuperaría sustituyéndola por otra distancia.
+
+La dificultad es repetir la operación sin que una elección destruya las anteriores. La nota estima cuántas parejas siguen disponibles tras excluir las interferencias. Después reparte las parejas válidas entre los dos usos y reserva los primeros primos para la diferencia $M-L$. Esta construcción separa las cotas auxiliares. No da contraejemplos a la desigualdad original.
+
+## Cómo contrastarlo
+
+El [repositorio](README.md) contiene los dos textos completos y los programas de comprobación. Estos trabajan con casos finitos, incluidas variantes deliberadamente incorrectas. Las estimaciones cuando $X$ tiende a infinito dependen de la demostración matemática.
+
+Investigación dirigida por Lidia López Sanz. OpenAI Codex (GPT-6) desarrolló las matemáticas, los textos y el código. Otros agentes de IA realizaron revisiones adversariales internas. Quedan pendientes la revisión externa y la comprobación humana.
