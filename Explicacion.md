@@ -56,6 +56,14 @@ La [nota de cálculo](finite/finite.pdf) determina la parte alta del exceso sobr
 
 Hay [53 valores](finite/ranked.txt) de $n$ entre 7 y mil millones con exceso mayor o igual que 0,9. El último es 7.644. Para comprobar que la lista está completa se necesita el [barrido entero](finite/README.md). En cada paso basta recordar el último número de cada grupo con el mismo menor divisor primo. Se obtiene así una cota superior. Cuando esa cota permite un exceso grande, el programa comprueba qué conjuntos se pueden usar a la vez. Acepta cada valor exacto al coincidir una selección de enteros coprimos con una cota superior racional.
 
+## Qué se pierde si cada ventana usa un entero distinto
+
+En el problema original todas las distancias se restan del mismo $n$. Una posibilidad sería agrupar distancias cercanas, resolver la elección de cada grupo y cobrar una vez por cada factor primo que se use. La [cuarta nota](local.pdf) muestra una dificultad precisa de este procedimiento.
+
+Imaginemos que en cada grupo se permite desplazar un poco el entero de referencia, conservando sus residuos más pequeños. En ese caso podemos construir muestras que pasan las pruebas modulares de la criba y producen muchas elecciones coprimas. Al reunir todos los grupos, descartar los conflictos cuesta una cantidad acotada. Las pruebas locales tienen que cubrir esas muestras aunque los desplazamientos de dos grupos sean incompatibles entre sí.
+
+Para ventanas de longitud a lo sumo $(\log H)^a$ a distancia de orden $H$, la cota obtenida así supera $\log\log n$ en una cantidad que crece sin límite si $0<a\le 1/(1-e^{-\gamma})$, bajo las hipótesis del teorema 1. La conclusión se refiere al coste de esas pruebas locales. Para refutar a Erdős habría que conseguir las elecciones con un único entero $n$.
+
 ## Cómo contrastarlo
 
 El [repositorio](README.md) contiene los textos completos y los programas de comprobación. Estos trabajan con casos finitos, incluidas variantes deliberadamente incorrectas. Las estimaciones cuando $X$ tiende a infinito dependen de la demostración matemática.

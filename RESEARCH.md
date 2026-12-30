@@ -1,5 +1,17 @@
 # Research record
 
+## 30 December 2026 · short shifts and overlapping windows
+
+**Result.** [The fourth note](local.pdf) proves a lower bound for the cost of a family of candidate upper bounds. It even excludes the endpoint $a=1/(1-\exp(-\gamma))$ with windows of length $(\log H)^a(\log\log H)^\beta$ for any fixed $\beta<1$. The hypotheses (2)–(4) are essential to the scope.
+
+**Failed approach.** A separate parity example at every position creates conflicting requests for one residue modulo a prime. Prescribing every prime by the Chinese remainder theorem can also produce a modulus much larger than the interval of permitted shifts.
+
+**Repair.** Use only the positions left after small primes, compensate the first request with independent extra coins, prescribe just the requested primes and sieve away the remaining conflicts in an actual short progression. Use independent random partition offsets and delete later collisions across windows. Larger dyadic blocks contribute the ordinary density. See the references in the manuscript for the original parity construction and quantitative estimates.
+
+**Checks.** An internal AI reviewer working from the source and local checks reconstructed the estimates. We clarified the shift range, exceptional event and quantifiers. The independent program uses exact fractions for a truncated Liouville sample and checks 461,241 conditional residue classes, 11,120 variation tests, 7,290 budget scenarios and 9,015 prefixes in a two-band sieve. Omitting the lift factor or simply multiplying lower truncations fails these checks. Neither program proves an asymptotic estimate.
+
+**Next question.** Exploit that $x_b=n$ in every window simultaneously. A budget using that constraint is outside the lower bound. The last example of the note explains why the constraint matters.
+
 ## 30 December 2026 · computation through one billion
 
 **Result.** [The finite proof](finite/finite.pdf) gives the complete list with excess at least 9/10 for $7\le n\le10^9$. It includes all 53 fractions. The record at 204 was known in smaller ranges. See [the reproduction notes](finite/README.md) for prior work, code and exact scope.
